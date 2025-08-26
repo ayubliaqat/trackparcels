@@ -31,7 +31,7 @@ export default async function StarPage() {
     name: "Star Door To Door",
     logo_url: "/logos/star.png",
     website: "https://stardoortodoor.com/",
-    phone: "+079 – 26402981 / +91 9327077790",
+    phone: "+079 – 26402981 / 91 9327077790",
     email: "info@stardoortodoor.com",
     address:
       "SHREE KRISHNA CENTRE, G-77, ABOVE CROSS WORD, NR. MITHAKHALI SIX RD, NAVRANGPURA, AHMEDABAD, INDIA – 380009",
