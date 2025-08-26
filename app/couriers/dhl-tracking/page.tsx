@@ -11,30 +11,31 @@ export const metadata: Metadata = {
   description: "Fast worldwide courier and logistics service.",
 };
 
-export const revalidate = 60; // ISR: re-generate every 60s
-export const dynamic = "force-dynamic"; // Force SSR
+export const revalidate = 60; // ISR for static parts
+export const dynamic = "force-dynamic"; // SSR because form is dynamic
 
 interface Courier {
   slug: string;
   name: string;
-  description: string;
   logo_url: string;
   website: string;
   phone: string;
   email: string;
   address: string;
+  description: string;
 }
 
 export default async function DHLPage() {
   const courier: Courier = {
-    slug: "dhl",
-    name: "DHL Courier",
-    description: "Fast worldwide courier and logistics service.",
+    slug: "dhl-tracking",
+    name: "DHL Express Courier",
     logo_url: "/logos/dhl.svg",
     website: "https://www.dhl.com",
-    phone: "123-456-7890",
-    email: "support@dhl.com",
-    address: "Main Street, City, Country",
+    phone: "+91 1800 11 1345",
+    email: "verena.gross@dhl.com",
+    address: "66 Ground floor, Oppo UCO Bank, chowk, Queens Rd, near Amrit Dairy",
+    description:
+      "DHL started in 1969 by Adrian Dalsey, Larry Hillblom, and Robert Lynn. It is now the world’s largest logistics company. DHL has 600,000 people working in over 220 countries. The company helps businesses move goods quickly and safely. Its team is focused on making delivery simple and reliable. DHL connects people and shipments all over the world.",
   };
 
   // Dynamically read all courier pages
@@ -60,23 +61,29 @@ export default async function DHLPage() {
   return (
     <main className="max-w-7xl mx-auto px-4 py-12 space-y-12">
       {/* Hero / Tracking Section */}
-      <section className="max-w-xl mx-auto space-y-6">
-        <h1 className="text-3xl md:text-4xl font-bold">{courier.name} Tracking</h1>
+      <section className="max-w-xl mx-auto space-y-6 text-center" aria-labelledby="tracking-section-heading">
+        <h1 id="tracking-section-heading" className="text-3xl md:text-4xl font-bold">
+          {courier.name} Tracking
+        </h1>
+
         {courier.logo_url && (
           <Image
             src={courier.logo_url}
             alt={`${courier.name} logo`}
             width={160}
             height={60}
-            className="object-contain mb-4"
+            className="object-contain mb-4 mx-auto"
             priority
           />
         )}
-        <p className="text-gray-700">{courier.description}</p>
 
-        <TrackingFormClient courierSlug={courier.slug} />
+        {/* Form */}
+        <div className="mt-8 text-left">
+          <TrackingFormClient courierSlug={courier.slug} courierName="DHL" />
+        </div>
 
-        <p className="text-sm font-semibold">
+        {/* Official Website */}
+        <p className="text-sm font-semibold mt-4">
           Official Website:{" "}
           <a
             href={courier.website}
@@ -87,18 +94,29 @@ export default async function DHLPage() {
             {courier.website}
           </a>
         </p>
+
+        {/* Check also link */}
+        <p className="text-sm font-semibold mt-1">
+          Check also:{" "}
+          <Link
+            href="/couriers/ennore-tracking"
+            className="text-brand-accent underline hover:text-brand-dark transition"
+          >
+            Ennore Cargo Container Terminal Tracking
+          </Link>
+        </p>
       </section>
 
       {/* Contact Information */}
-      <section className="overflow-x-auto">
+      <section className="overflow-x-auto" aria-labelledby="contact-info-heading">
         <div className="bg-white border rounded shadow">
-          <h2 className="text-xl font-bold px-4 pt-4">Contact Information</h2>
-          <table className="w-full border-collapse mt-2 text-sm">
+          <h2 id="contact-info-heading" className="text-xl font-bold px-4 pt-4">
+            DHL Contact Information
+          </h2>
+          <table className="w-full border-collapse mt-2 text-sm" aria-label="Courier contact details">
             <tbody>
               <tr>
-                <th className="px-4 py-2 text-left font-medium border border-gray-300">
-                  Customer Service
-                </th>
+                <th className="px-4 py-2 text-left font-medium border border-gray-300">Phone</th>
                 <td className="px-4 py-2 border border-gray-300">{courier.phone}</td>
               </tr>
               <tr>
@@ -114,22 +132,37 @@ export default async function DHLPage() {
         </div>
       </section>
 
-      {/* Other Couriers */}
+      {/* About Section */}
+      <section className="overflow-x-auto" aria-labelledby="about-heading">
+        <div className="bg-white mt-6 p-4">
+          <h2 id="about-heading" className="text-xl font-bold mb-6">About DHL Express</h2>
+          <p className="text-gray-700">{courier.description}</p>
+        </div>
+      </section>
+
+       {/* Other Couriers */}
       {otherCouriers.length > 0 && (
-        <section>
-          <h2 className="text-2xl font-bold mb-6">Other Couriers</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <section
+          className="text-center"
+          aria-labelledby="other-couriers-heading"
+        >
+          <h2 id="other-couriers-heading" className="text-2xl font-bold mb-6">
+            Other Couriers
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 justify-items-center">
             {otherCouriers.map((c) => (
               <div
                 key={c.slug}
-                className="border rounded p-3 flex flex-col justify-between items-center hover:shadow hover:border-brand-accent transition"
+                className="p-2 flex flex-col items-center hover:shadow transition h-20" // ✅ Reduced height
               >
-                <span className="text-sm font-medium text-center">{c.name}</span>
+                <span className="text-sm font-medium text-center">
+                  {c.name}
+                </span>
                 <Link
                   href={`/couriers/${c.slug}`}
-                  className="mt-2 text-[#FE7743] font-semibold hover:underline transition"
+                  className="mt-1 text-[#FE7743] text-sm font-semibold hover:underline transition"
                 >
-                  Track Now
+                  Track Now ↓
                 </Link>
               </div>
             ))}

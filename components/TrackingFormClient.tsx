@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation'
 
 interface Props {
   courierSlug: string
+  courierName?: string // Added to dynamically show courier name
 }
 
-export default function TrackingFormClient({ courierSlug }: Props) {
+export default function TrackingFormClient({ courierSlug, courierName }: Props) {
   const [trackingNumber, setTrackingNumber] = useState('')
   const [progress, setProgress] = useState<number | null>(null)
   const router = useRouter()
@@ -36,17 +37,19 @@ export default function TrackingFormClient({ courierSlug }: Props) {
     setProgress(0)
   }
 
+  const displayName = courierName || 'your'
+
   return (
     <form onSubmit={handleSubmit} className="bg-white p-6 border rounded shadow space-y-4">
       <label htmlFor="trackingNumber" className="block text-sm font-medium">
-        Enter Tracking Number:
+        Enter {displayName} Tracking Number:
       </label>
       <input
         type="text"
         name="trackingNumber"
         value={trackingNumber}
         onChange={(e) => setTrackingNumber(e.target.value)}
-        placeholder="e.g., 1234567890"
+        placeholder={`Enter ${displayName} Tracking Number`} // dynamic placeholder
         required
         className="w-full border border-gray-300 rounded px-4 py-2"
       />
